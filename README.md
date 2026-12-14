@@ -5,7 +5,13 @@ across six maps and four difficulties.
 
 ---
 
-## Starting the game
+## Play on Windows
+
+**[Download Elemental Tower Defense for Windows (64-bit, ZIP, 39 MB)](https://github.com/dannediesel/Elemental-Tower-Defense/releases/download/v1.0.0/ElementalTowerDefense-Windows-x64.zip)**
+
+Extract the ZIP file and run `ElementalTowerDefense.exe`. No Godot installation is required.
+
+## Run from source with Godot
 
 1. Install **Godot 4.4 or later**, the standard version - .NET is not required.
    Download: https://godotengine.org/download/
