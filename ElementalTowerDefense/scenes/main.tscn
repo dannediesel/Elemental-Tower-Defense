@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cpxh0p1tfpd8e"]
+
+[ext_resource type="Script" uid="uid://daxom61gthe5t" path="res://scripts/main.gd" id="1"]
+
+[node name="ElementalTowerDefense" type="Node2D" unique_id=164365028]
+script = ExtResource("1")
