@@ -1,10 +1,7 @@
 # Elemental Tower Defense
 
 A 2D tower defense game built in Godot. Protect the Heartstone with six elements
-across six maps and four difficulties, including aimed Earth shockwaves and Air gusts.
-
-Course project for **TDDD23** at Linköping University
-**Daneyal Abdul** (danab572) and **Dennis Johansson** (denjo163)
+across six maps and four difficulties.
 
 ---
 
