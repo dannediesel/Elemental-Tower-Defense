@@ -1,17 +1,13 @@
 # Elemental Tower Defense - Game Plan
 
-**Course:** TDDD23, Linköping University
-**Project members:** Daneyal Abdul (danab572), Dennis Johansson (denjo163)
-**Revision 2** - updated in response to feedback on the initial plan.
 
 ---
 
 ## What changed in this revision
 
-The feedback on our first plan raised four points. All four changed decisions in
-the design, not just the wording:
 
-| Feedback | Our response |
+
+| Feedback | Response |
 | --- | --- |
 | "Classic TD, must be polished and perfect" | Scope narrowed to one map and three towers so effort goes into execution, not feature count. |
 | "Remember also not to be too slow. Players will want to move forward fast in the beginning." | Element unlocks pulled earlier (ice wave 2, lightning wave 4) and the opening waves shortened. |
