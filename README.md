@@ -5,6 +5,14 @@ across six maps and four difficulties.
 
 ---
 
+## Play in your browser
+
+**[Launch Elemental Tower Defense](https://dannediesel.github.io/Elemental-Tower-Defense/)** · [Controls](#controls) · [Maps](#the-maps)
+
+Use a desktop browser with WebGL 2 and a mouse. The first download includes the Godot engine and game data. For a first run, choose **Play** and start on **Verdant Pass**. Place a Fire tower near a bend, then press **Space** to start the first wave.
+
+GitHub Actions exports the game with Godot 4.7.2 and publishes it to GitHub Pages when game files change.
+
 ## Play on Windows
 
 **[Download Elemental Tower Defense for Windows (64-bit, ZIP, 39 MB)](https://github.com/dannediesel/Elemental-Tower-Defense/releases/download/v1.0.0/ElementalTowerDefense-Windows-x64.zip)**
