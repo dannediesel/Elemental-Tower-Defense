@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$GODOT_PROJECT_NAME</title>
+  <meta name="description" content="Protect the Heartstone in six hand-crafted maps. Play Elemental Tower Defense in your browser.">
+  <style>
+    body { margin:0; background:#0b181b; color:#f8eed5; font:16px/1.5 system-ui,sans-serif; overflow:hidden }
+    #canvas { display:block; outline:0; touch-action:none }
+    #loading { position:fixed; inset:0; background:radial-gradient(ellipse at top,#234334,transparent 70%),#091419; display:grid; place-items:center; text-align:center; padding:24px }
+    h1 { font:600 clamp(2rem,5vw,4rem)/1.12 Georgia,serif; margin:0 0 1.5rem }
+    progress { width:min(340px,75vw); accent-color:#f6bf55; height:12px }
+    p { color:#bcd3c9; margin:10px auto 28px; max-width:32rem }
+    a { color:#f6cc78; text-underline-offset:4px; padding:8px }
+  </style>
+  $GODOT_HEAD_INCLUDE
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="Elemental Tower Defense"></canvas>
+  <div id="loading">
+    <main>
+      <h1>Elemental Tower Defense</h1>
+      <progress aria-label="Game download"></progress>
+      <p role="status">Loading the game…</p>
+      <noscript>Enable JavaScript to play.</noscript>
+      <a href="https://github.com/dannediesel/Elemental-Tower-Defense#your-first-minute">Controls</a>
+      <a href="https://github.com/dannediesel/Elemental-Tower-Defense/releases/tag/v1.0.0">Windows version</a>
+      <a href="Godot-Licenses.txt">Licenses</a>
+    </main>
+  </div>
+  <script src="$GODOT_URL"></script>
+  <script>
+    const progress = document.querySelector('progress');
+    const statusText = document.querySelector('[role=status]');
+    async function play() {
+      const missing = Engine.getMissingFeatures({threads: $GODOT_THREADS_ENABLED});
+      if (missing.length) throw new Error('Your browser needs ' + missing.join(', ') + '.');
+      const engine = new Engine($GODOT_CONFIG);
+      await engine.startGame({
+        onProgress(current, total) {
+          if (total > 0) {
+            progress.max = total;
+            progress.value = current;
+            statusText.textContent = current < total
+              ? 'Downloading… ' + Math.floor(100 * current / total) + '%'
+              : 'Preparing the first map…';
+          }
+        }
+      });
+      document.getElementById('loading').remove();
+      document.getElementById('canvas').focus();
+    }
+    play().catch(error => {
+      progress.remove();
+      statusText.textContent = 'Could not start the game. ' + error.message;
+      const retry = document.createElement('a');
+      retry.href = location.href;
+      retry.textContent = 'Try again';
+      statusText.append(' ', retry);
+    });
+  </script>
+</body>
+</html>
